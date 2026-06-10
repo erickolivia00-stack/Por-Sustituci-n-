@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integral por Sustitución</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+.contenedor{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    color:#7c3aed;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    font-size:18px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#7c3aed;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#6d28d9;
+}
+
+#resultado{
+    margin-top:20px;
+    padding:15px;
+    background:#ede9fe;
+    border-radius:5px;
+    font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h1>Calculadora de Integración por Sustitución</h1>
+
+    <p>Ingrese una expresión de la forma:</p>
+    <p><b>k(ax+b)^n</b></p>
+
+    <input type="text" id="expresion"
+           placeholder="Ejemplo: 3(2x+1)^4">
+
+    <button onclick="resolver()">Resolver</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+
+function resolver(){
+
+    let exp = document.getElementById("expresion").value.trim();
+
+    let regex = /^([\-]?\d+)?\(([\-]?\d*)x([\+\-]\d+)\)\^(\d+)$/;
+
+    let m = exp.match(regex);
+
+    if(!m){
+        document.getElementById("resultado").innerHTML =
+        "Formato no válido. Ejemplo: 3(2x+1)^4";
+        return;
+    }
+
+    let k = m[1] ? parseFloat(m[1]) : 1;
+    let a = m[2] === "" ? 1 : parseFloat(m[2]);
+    let b = m[3];
+    let n = parseInt(m[4]);
+
+    let nuevoExp = n + 1;
+    let nuevoCoef = k / (a * nuevoExp);
+
+    document.getElementById("resultado").innerHTML = `
+        <h3>Procedimiento</h3>
+
+        u = ${a}x${b}<br>
+        du = ${a}dx<br><br>
+
+        ∫ ${exp} dx<br><br>
+
+        = (${k}/${a}) ∫ u<sup>${n}</sup> du<br><br>
+
+        = (${k}/${a}) [u<sup>${nuevoExp}</sup>/${nuevoExp}] + C<br><br>
+
+        <b>Resultado:</b><br>
+        ${nuevoCoef}(${a}x${b})^${nuevoExp} + C
+    `;
+}
+
+</script>
+
+</body>
+</html>
